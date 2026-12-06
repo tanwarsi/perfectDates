@@ -34,15 +34,12 @@ check_date_format <- function(X, Y) {
                           )   
   print(table(X$invalidOrMissing))
 
-  invalidRows <- which(X$invalidOrMissing == "INVALID")
-  missingRows <- which(X$invalidOrMissing == "MISSING")
+  problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
   print(data.frame(
-          RowNumber = c(invalidRows, missingRows),
-          Date = X$date0[c(invalidRows, missingRows)],
-          Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-          Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-        )
+        RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows])
   )
 
   } else if (choice == 2) {
@@ -59,15 +56,13 @@ check_date_format <- function(X, Y) {
                           )   
     print(table(X$invalidOrMissing))
 
-    invalidRows <- which(X$invalidOrMissing == "INVALID")
-    missingRows <- which(X$invalidOrMissing == "MISSING")
+    problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
     print(data.frame(
-            RowNumber = c(invalidRows, missingRows),
-            Date = X$date0[c(invalidRows, missingRows)],
-            Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-            Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-          )
+             RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows]
+        )
     )
     
   } else if (choice == 3) {
@@ -84,15 +79,12 @@ check_date_format <- function(X, Y) {
                           )   
     print(table(X$invalidOrMissing))
 
-    invalidRows <- which(X$invalidOrMissing == "INVALID")
-    missingRows <- which(X$invalidOrMissing == "MISSING")
+    problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
     print(data.frame(
-            RowNumber = c(invalidRows, missingRows),
-            Date = X$date0[c(invalidRows, missingRows)],
-            Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-            Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-          )
+        RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows])
     )
 
   } else {
