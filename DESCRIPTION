@@ -1,0 +1,22 @@
+Package: perfectDates
+Title: Flags Dates in the Wrong Format
+Version: 0.0.0.9000
+Authors@R: 
+    c(person("Tasnim", "Anwar-Siraj", , "tasnim.anwarsiraj@mail.utoronto.ca", role = c("aut", "cre")),
+    person("Haochen", "Yu", , "hc.yu@mail.utoronto.ca", role = c("aut", "cre")),
+     person("Afra", "Alomgir", "a.alomgir@mail.utoronto.ca", role = c("aut", "cre"))
+    )
+Description: Flags dates in a dataframe that do not match pre-defined date format. Returns rows with the wrong date.
+License: `use_mit_license()`, `use_gpl3_license()` or friends to pick a
+    license
+Config/roxygen2/version: 8.1.1
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+Imports: 
+    lubridate
+Depends: 
+    R (>= 3.5)
+LazyData: true
+Suggests: 
+    testthat (>= 3.0.0)
+Config/testthat/edition: 3
