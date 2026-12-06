@@ -12,10 +12,11 @@ check_date_format(X, Y)
 \item{Y}{The name of the dates column in 'X' in the data frame provided as a string comment}
 }
 \value{
-Prints a summary and the rows with missing or invalid dates.
+Prints a summary and the rows with missing or invalid dates based on selected date format.
 }
 \description{
-A function that returns rows with dates that do not match pre-specified date formats
+A function that returns rows with dates that do not match pre-specified date formats. When run non-interactively,
+the default format is YYYY-MM-DD (year-month-day).
 }
 \examples{
 check_date_format(hospitalizations, "date_recruitment")

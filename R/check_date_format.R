@@ -1,8 +1,9 @@
 #' @title Date Harmonizing Function
-#' @description A function that returns rows with dates that do not match pre-specified date formats
+#' @description A function that returns rows with dates that do not match pre-specified date formats. When run non-interactively,
+#'   the default format is YYYY-MM-DD (year-month-day).
 #' @param X A data frame 
 #' @param Y The name of the dates column in 'X' in the data frame provided as a string comment
-#' @return Prints a summary and the rows with missing or invalid dates.
+#' @return Prints a summary and the rows with missing or invalid dates based on selected date format.
 #' @examples
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
@@ -11,10 +12,14 @@
 ## check_date_format: identify observations with invalid and missing dates based on a pre-specified format
 
 check_date_format <- function(X, Y) {
-  choice <- menu(
+  if (interactive()) {
+  choice <- utils::menu(
     c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
     title = "Choose a date format, ignoring the date delimiter (e.g., '-', '/')"
   )
+} else {
+  choice <- 1
+}
 
   if (choice == 1) {
     X$date0 <- as.character(X[[Y]])
