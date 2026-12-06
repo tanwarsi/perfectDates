@@ -7,9 +7,9 @@
 check_date_format(X, Y)
 }
 \arguments{
-\item{x}{A data frame}
+\item{X}{A data frame}
 
-\item{y}{The name of the dates column in 'X' in the data frame provided as a string comment}
+\item{Y}{The name of the dates column in 'X' in the data frame provided as a string comment}
 }
 \value{
 Prints a summary and the rows with missing or invalid dates.

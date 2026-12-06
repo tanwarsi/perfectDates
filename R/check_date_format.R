@@ -1,7 +1,7 @@
 #' @title Date Harmonizing Function
 #' @description A function that returns rows with dates that do not match pre-specified date formats
-#' @param x A data frame 
-#' @param y The name of the dates column in 'X' in the data frame provided as a string comment
+#' @param X A data frame 
+#' @param Y The name of the dates column in 'X' in the data frame provided as a string comment
 #' @return Prints a summary and the rows with missing or invalid dates.
 #' @examples
 #' check_date_format(hospitalizations, "date_recruitment")
@@ -94,6 +94,3 @@ check_date_format <- function(X, Y) {
     print("Try again with a valid selection")
   }
 }
-
-
-check_date_format(hospitalizations, "date_recruitment")
