@@ -96,3 +96,4 @@ check_date_format <- function(X, Y) {
 }
 
 
+check_date_format(hospitalizations, "date_recruitment")
