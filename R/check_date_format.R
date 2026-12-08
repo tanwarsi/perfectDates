@@ -1,4 +1,4 @@
-#' @title Date Harmonizing Function
+#' @title Date Checking Function
 #' @description A function that returns rows with dates that do not match pre-specified date formats. When run non-interactively,
 #'   the default format is YYYY-MM-DD (year-month-day).
 #' @param X A data frame 
@@ -7,9 +7,6 @@
 #' @examples
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
-
-
-## check_date_format: identify observations with invalid and missing dates based on a pre-specified format
 
 check_date_format <- function(X, Y) {
   
