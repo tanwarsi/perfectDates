@@ -2,7 +2,7 @@
 % Please edit documentation in R/check_date_format.R
 \name{check_date_format}
 \alias{check_date_format}
-\title{Date Harmonizing Function}
+\title{Date Checking Function}
 \usage{
 check_date_format(X, Y)
 }

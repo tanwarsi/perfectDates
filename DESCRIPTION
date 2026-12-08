@@ -1,12 +1,12 @@
 Package: perfectDates
-Title: Flags Dates in the Wrong Format
+Title: Flags Dates in the Wrong Format and Returns Fixed Dates
 Version: 0.0.0.9000
 Authors@R: 
     c(person("Tasnim", "Anwar-Siraj", email = "tasnim.anwarsiraj@mail.utoronto.ca", role = c("aut", "cre")),
       person("Haochen", "Yu", email = "hc.yu@mail.utoronto.ca", role = "aut"),
       person("Afra", "Alomgir", email = "a.alomgir@mail.utoronto.ca", role = "aut")
     )
-Description: Flags dates in a dataframe that do not match pre-defined date format. Returns rows with the wrong date.
+Description: Flags dates in a dataframe that do not match pre-defined date format. Returns rows with the wrong date and new dataframe with fixed dates.
 License: MIT + file LICENSE
 Config/roxygen2/version: 8.1.1
 Encoding: UTF-8
