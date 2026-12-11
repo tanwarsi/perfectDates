@@ -1,15 +1,17 @@
 #' @title Date Checking Function
-#' @description A function that returns rows with dates that do not match pre-specified date formats. When run non-interactively,
-#'   the default format is YYYY-MM-DD (year-month-day).
-#' @param X A data frame 
-#' @param Y The name of the dates column in 'X' in the data frame provided as a string comment
-#' @return Prints a summary and the rows with missing or invalid dates based on selected date format.
+#' @description Checks a date column against a selected date format and reports
+#'   missing or invalid values. Non-interactive calls default to YYYY-MM-DD.
+#' @param X A data frame.
+#' @param Y The name of the date column in `X`, supplied as a string.
+#' @return A data frame containing rows with missing or invalid dates. The
+#'   original row number and date are included, along with an `Invalid` or
+#'   `Missing` status.
 #' @examples
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
 
 check_date_format <- function(X, Y) {
-  choice <- menu(
+  choice <- utils::menu(
     c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
     title = "Choose a date format, ignoring the date delimiter (e.g., '-', '/')"
   )
@@ -27,15 +29,12 @@ check_date_format <- function(X, Y) {
                           )   
   print(table(X$invalidOrMissing))
 
-  invalidRows <- which(X$invalidOrMissing == "INVALID")
-  missingRows <- which(X$invalidOrMissing == "MISSING")
+  problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
   print(data.frame(
-          RowNumber = c(invalidRows, missingRows),
-          Date = X$date0[c(invalidRows, missingRows)],
-          Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-          Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-        )
+        RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows])
   )
 
   } else if (choice == 2) {
@@ -52,15 +51,13 @@ check_date_format <- function(X, Y) {
                           )   
     print(table(X$invalidOrMissing))
 
-    invalidRows <- which(X$invalidOrMissing == "INVALID")
-    missingRows <- which(X$invalidOrMissing == "MISSING")
+    problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
     print(data.frame(
-            RowNumber = c(invalidRows, missingRows),
-            Date = X$date0[c(invalidRows, missingRows)],
-            Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-            Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-          )
+             RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows]
+        )
     )
     
   } else if (choice == 3) {
@@ -77,18 +74,17 @@ check_date_format <- function(X, Y) {
                           )   
     print(table(X$invalidOrMissing))
 
-    invalidRows <- which(X$invalidOrMissing == "INVALID")
-    missingRows <- which(X$invalidOrMissing == "MISSING")
+    problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
     print(data.frame(
-            RowNumber = c(invalidRows, missingRows),
-            Date = X$date0[c(invalidRows, missingRows)],
-            Invalid = c(X$invalidOrMissing[invalidRows], rep(NA, length(missingRows))),
-            Missing = c(rep(NA, length(invalidRows)), X$invalidOrMissing[missingRows])
-          )
+        RowNumber = problemRows,
+        Date = X$date0[problemRows],
+        problem = X$invalidOrMissing[problemRows])
     )
 
   } else {
     print("Try again with a valid selection")
   }
 }
+
+check_date_format(hospitalizations,"date_recruitment")
