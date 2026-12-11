@@ -11,22 +11,18 @@
 fix_dates <- function(X, Y) {
   
   #menu
-  if (interactive()) {
     choice <- utils::menu(
       c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
       title = "Choose a date format, ignoring the date delimiter (e.g., '-', '/')"
     )
-  } else {
-  choice <- 1
-  }
-
+  
   #Store original DF  
   X2<-X
 
   #Determine date format  
   X$parsedDate <- lubridate::parse_date_time(
     as.character(X[[Y]]),
-    orders = c("ymd", "mdy", "dmy", "b d Y"),
+    orders = c("ymd", "mdy", "dmy"),
     quiet = TRUE
   )
 
@@ -39,72 +35,71 @@ fix_dates <- function(X, Y) {
     X$correctedDate <- format(X$parsedDate, "%d-%m-%Y")
   }
 
-  #Code for Y-M-D preffered date
+  #
   if (choice == 1) {
     X$date0 <- as.character(X[[Y]])
-    X$invalidOrMissing <- ifelse(
-      is.na(X[[Y]]), 
-      "MISSING", 
-      ifelse(grepl("^\\d{4}.\\d{2}.\\d{2}$", X[[Y]]) &
-      !is.na(lubridate::ymd(X[[Y]], quiet = TRUE)) &
-      format(lubridate::ymd(X[[Y]], quiet = TRUE), "%Y-%m-%d") == X[[Y]],
-      "VALID",
-      "INVALID")
-  )   
-  
-  
-  #Store missing or invalid rows
-  problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
-
+    
+    
   #Mutate dataset to have column of corrected data set
   X3 <- X2 |>dplyr::mutate(corrected = X$correctedDate)
   
-  #output
-  return(X3)    
-} 
+  #flag ambiguous dates
+  parsed_mdy <- lubridate::mdy(X$date0 , quiet = TRUE)
+  parsed_dmy <- lubridate::dmy(X$date0 , quiet = TRUE)
+
+  ambiguous <- !is.na(parsed_mdy) &
+             !is.na(parsed_dmy) &
+             parsed_mdy != parsed_dmy
+
+  X3$corrected[ambiguous] <- "ambiguous"
+ 
+#output
+  assign("choice2", choice, envir = .GlobalEnv)  
+  return(X3)   
+  
+  } 
 #Code for M-Y-D preffered date
 else if (choice == 2) {
   X$date0 <- as.character(X[[Y]])
-  X$invalidOrMissing <- ifelse(
-    is.na(X[[Y]]), 
-    "MISSING", 
-    ifelse(grepl("^\\d{2}.\\d{2}.\\d{4}$", X[[Y]]) &
-    !is.na(lubridate::mdy(X[[Y]], quiet = TRUE)) &
-    format(lubridate::mdy(X[[Y]], quiet = TRUE), "%m-%d-%Y") == X[[Y]],
-    "VALID",
-    "INVALID")
-  )   
-
-  #Store missing or invalid rows
-  problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
   
   #Mutate dataset to have column of corrected data set
   X3 <- X2 |>dplyr::mutate(corrected = X$correctedDate)
-  
+  #flag ambiguous dates
+  parsed_mdy <- lubridate::mdy(X$date0 , quiet = TRUE)
+  parsed_dmy <- lubridate::dmy(X$date0 , quiet = TRUE)
+
+  ambiguous <- !is.na(parsed_mdy) &
+             !is.na(parsed_dmy) &
+             parsed_mdy != parsed_dmy
+
+  X3$corrected[ambiguous] <- "ambiguous"
   #Output
+  assign("choice2", choice, envir = .GlobalEnv)
   return(X3)
-    
+  
 } else if (choice == 3) {
     X$date0 <- as.character(X[[Y]])
-    X$invalidOrMissing <- ifelse(
-                            is.na(X[[Y]]), 
-                            "MISSING", 
-                            ifelse(grepl("^\\d{2}.\\d{2}.\\d{4}$", X[[Y]]) &
-                                     !is.na(lubridate::dmy(X[[Y]], quiet = TRUE)) &
-                                     format(lubridate::dmy(X[[Y]], quiet = TRUE), "%d-%m-%Y") == X[[Y]],
-                            "VALID",
-                            "INVALID")
-                          )   
-  #Store missing or invalid rows
-  problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
   
   #Mutate dataset to have column of corrected data set
   X3 <- X2 |>dplyr::mutate(corrected = X$correctedDate)
 
+
+parsed_mdy <- lubridate::mdy(X$date0 , quiet = TRUE)
+parsed_dmy <- lubridate::dmy(X$date0 , quiet = TRUE)
+
+ambiguous <- !is.na(parsed_mdy) &
+             !is.na(parsed_dmy) &
+             parsed_mdy != parsed_dmy
+
+X3$corrected[ambiguous] <- "ambiguous"
+  
   #output
+  assign("choice2", choice, envir = .GlobalEnv)
   return(X3)
 } else {
     print("Try again with a valid selection")
   }
+
+
 }
 

@@ -89,4 +89,3 @@ check_date_format <- function(X, Y) {
     print("Try again with a valid selection")
   }
 }
-
