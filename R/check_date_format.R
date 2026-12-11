@@ -31,11 +31,11 @@ check_date_format <- function(X, Y) {
 
   problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
-  print(data.frame(
+  frame<-data.frame(
         RowNumber = problemRows,
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
-  )
+    print(frame)
 
   } else if (choice == 2) {
     X$date0 <- as.character(X[[Y]])
@@ -53,13 +53,14 @@ check_date_format <- function(X, Y) {
 
     problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
-    print(data.frame(
-             RowNumber = problemRows,
+    frame<-data.frame(
+        RowNumber = problemRows,
         Date = X$date0[problemRows],
-        problem = X$invalidOrMissing[problemRows]
-        )
-    )
-    
+        problem = X$invalidOrMissing[problemRows])
+    print(frame)
+
+   assign("choice", choice, envir = .GlobalEnv)
+   assign("frame", frame , envir = .GlobalEnv)
   } else if (choice == 3) {
     X$date0 <- as.character(X[[Y]])
 
@@ -76,15 +77,16 @@ check_date_format <- function(X, Y) {
 
     problemRows <- which(X$invalidOrMissing %in% c("INVALID", "MISSING"))
 
-    print(data.frame(
+    frame<-data.frame(
         RowNumber = problemRows,
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
-    )
+    print(frame)
+   assign("choice", choice, envir = .GlobalEnv)
+   assign("frame", frame , envir = .GlobalEnv)
 
   } else {
     print("Try again with a valid selection")
   }
 }
 
-check_date_format(hospitalizations,"date_recruitment")

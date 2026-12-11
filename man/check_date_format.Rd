@@ -7,16 +7,18 @@
 check_date_format(X, Y)
 }
 \arguments{
-\item{X}{A data frame}
+\item{X}{A data frame.}
 
-\item{Y}{The name of the dates column in 'X' in the data frame provided as a string comment}
+\item{Y}{The name of the date column in \code{X}, supplied as a string.}
 }
 \value{
-Prints a summary and the rows with missing or invalid dates based on selected date format.
+A data frame containing rows with missing or invalid dates. The
+original row number and date are included, along with an \code{Invalid} or
+\code{Missing} status.
 }
 \description{
-A function that returns rows with dates that do not match pre-specified date formats. When run non-interactively,
-the default format is YYYY-MM-DD (year-month-day).
+Checks a date column against a selected date format and reports
+missing or invalid values. Non-interactive calls default to YYYY-MM-DD.
 }
 \examples{
 check_date_format(hospitalizations, "date_recruitment")
