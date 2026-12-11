@@ -13,7 +13,7 @@
 check_date_format <- function(X, Y) {
   choice <- utils::menu(
     c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
-    title = "Choose a date format, ignoring the date delimiter (e.g., '-', '/')"
+    title = "Identify the current date format (date delimiters may be - . , /)"
   )
 
   if (choice == 1) {
@@ -21,7 +21,7 @@ check_date_format <- function(X, Y) {
     X$invalidOrMissing <- ifelse(
                             is.na(X[[Y]]), 
                             "MISSING", 
-                            ifelse(grepl("^\\d{4}.\\d{2}.\\d{2}$", X[[Y]]) &
+                            ifelse(grepl("^\\d{4}[-.,/]\\d{2}[-.,/]\\d{2}$", X[[Y]]) &
                                      !is.na(lubridate::ymd(X[[Y]], quiet = TRUE)) &
                                      format(lubridate::ymd(X[[Y]], quiet = TRUE), "%Y-%m-%d") == X[[Y]],
                             "VALID",
@@ -43,7 +43,7 @@ check_date_format <- function(X, Y) {
     X$invalidOrMissing <- ifelse(
                             is.na(X[[Y]]), 
                             "MISSING", 
-                            ifelse(grepl("^\\d{2}.\\d{2}.\\d{4}$", X[[Y]]) &
+                            ifelse(grepl("^\\d{2}[-.,/]\\d{2}[-.,/]\\d{4}$", X[[Y]]) &
                                      !is.na(lubridate::mdy(X[[Y]], quiet = TRUE)) &
                                      format(lubridate::mdy(X[[Y]], quiet = TRUE), "%m-%d-%Y") == X[[Y]],
                             "VALID",
@@ -67,7 +67,7 @@ check_date_format <- function(X, Y) {
     X$invalidOrMissing <- ifelse(
                             is.na(X[[Y]]), 
                             "MISSING", 
-                            ifelse(grepl("^\\d{2}.\\d{2}.\\d{4}$", X[[Y]]) &
+                            ifelse(grepl("^\\d{2}[-.,/]\\d{2}[-.,/]\\d{4}$", X[[Y]]) &
                                      !is.na(lubridate::dmy(X[[Y]], quiet = TRUE)) &
                                      format(lubridate::dmy(X[[Y]], quiet = TRUE), "%d-%m-%Y") == X[[Y]],
                             "VALID",

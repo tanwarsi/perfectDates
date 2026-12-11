@@ -9,11 +9,10 @@
 #' @export
 
 fix_dates <- function(X, Y) {
-  
   #menu
   choice <- utils::menu(
     c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
-      title = "Choose a date format, ignoring the date delimiter (e.g., '-', '/')"
+      title = "Choose the final date format you want"
   )
   
   #Store original DF  
@@ -79,16 +78,14 @@ else if (choice == 2) {
   
   #Mutate dataset to have column of corrected data set
   X3 <- X2 |>dplyr::mutate(corrected = X$correctedDate)
+  parsed_mdy <- lubridate::mdy(X$date0 , quiet = TRUE)
+  parsed_dmy <- lubridate::dmy(X$date0 , quiet = TRUE)
 
+  ambiguous <- !is.na(parsed_mdy) &
+              !is.na(parsed_dmy) &
+              parsed_mdy != parsed_dmy
 
-parsed_mdy <- lubridate::mdy(X$date0 , quiet = TRUE)
-parsed_dmy <- lubridate::dmy(X$date0 , quiet = TRUE)
-
-ambiguous <- !is.na(parsed_mdy) &
-             !is.na(parsed_dmy) &
-             parsed_mdy != parsed_dmy
-
-X3$corrected[ambiguous] <- "ambiguous"
+  X3$corrected[ambiguous] <- "ambiguous"
   
   #output
   assign("choice2", choice, envir = .GlobalEnv)
