@@ -1,5 +1,5 @@
 # perfectDates
-This r package includes a function (check_date_format) that returns the rows of a data frame with missing or invalid dates based on the pre-specified date format of the user. It also includes a function (fix_dates) that converts dates to a pre-specified date format. 
+This R package includes a function (check_date_format) that returns the rows of a data frame with missing or invalid dates based on the pre-specified date format of the user. It also includes a function (fix_dates) that converts dates to a pre-specified date format. 
 
 ## Rationale
 The goal of the perfectDates package is to help with the cleaning of date data. Specifically, this package allows users to understand the formatting of date data, identify incorrectly formatted date data, and convert date data into a new format.
@@ -12,7 +12,7 @@ check_date_format(hospitalizations, "date_recruitment")
 fix_dates(hospitalizations, "date_recruitment")
 ```
 
-## How to install longdiff in r
+## How to install perfectDates in r
 ```{r}
 install.packages("devtools")
 library(devtools)

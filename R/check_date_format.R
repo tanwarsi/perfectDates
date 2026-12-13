@@ -37,6 +37,9 @@ check_date_format <- function(X, Y) {
         problem = X$invalidOrMissing[problemRows])
     print(frame)
 
+        assign("choice", choice, envir = .GlobalEnv) #NEED TO ADD THIS 
+       assign("frame", frame, envir = .GlobalEnv) #NEED TO ADD THIS
+
   } else if (choice == 2) {
     X$date0 <- as.character(X[[Y]])
 
