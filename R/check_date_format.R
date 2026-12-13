@@ -10,11 +10,14 @@
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
 
-check_date_format <- function(X, Y) {
-  choice <- utils::menu(
-    c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
-    title = "Identify the current date format (date delimiters may be - . , /)"
-  )
+check_date_format <- function(X, Y, format = NULL) {
+  if (is.null(format)) {
+    format <- utils::menu(
+      c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
+      title = "Identify the current date format (date delimiters may be - . , /)"
+    )
+  }
+  choice <- format
 
   if (choice == 1) {
     X$date0 <- as.character(X[[Y]])
@@ -36,6 +39,9 @@ check_date_format <- function(X, Y) {
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
     print(frame)
+
+      assign("choice", choice, envir = .GlobalEnv) #NEED TO ADD THIS 
+      assign("frame", frame, envir = .GlobalEnv) #NEED TO ADD THIS
 
   } else if (choice == 2) {
     X$date0 <- as.character(X[[Y]])
@@ -61,6 +67,7 @@ check_date_format <- function(X, Y) {
 
    assign("choice", choice, envir = .GlobalEnv)
    assign("frame", frame , envir = .GlobalEnv)
+    
   } else if (choice == 3) {
     X$date0 <- as.character(X[[Y]])
 
