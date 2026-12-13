@@ -10,11 +10,20 @@
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
 
-check_date_format <- function(X, Y) {
-  choice <- utils::menu(
-    c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
-    title = "Identify the current date format (date delimiters may be - . , /)"
-  )
+check_date_format <- function(X, Y, choice = NULL) {
+  if (is.null(choice)) {
+      choice <- if (interactive()) {
+        utils::menu(
+          c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
+          title = paste(
+            "Identify the current date format",
+            "(date delimiters may be -, ., , or /)"
+          )
+        )
+      } else {
+        1L
+      }
+    }
 
   if (choice == 1) {
     X$date0 <- as.character(X[[Y]])
@@ -35,8 +44,8 @@ check_date_format <- function(X, Y) {
         RowNumber = problemRows,
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
-    print(frame)
-
+  return(frame)
+  
   } else if (choice == 2) {
     X$date0 <- as.character(X[[Y]])
 
@@ -57,10 +66,8 @@ check_date_format <- function(X, Y) {
         RowNumber = problemRows,
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
-    print(frame)
+    return(frame)
 
-   assign("choice", choice, envir = .GlobalEnv)
-   assign("frame", frame , envir = .GlobalEnv)
   } else if (choice == 3) {
     X$date0 <- as.character(X[[Y]])
 
@@ -81,10 +88,7 @@ check_date_format <- function(X, Y) {
         RowNumber = problemRows,
         Date = X$date0[problemRows],
         problem = X$invalidOrMissing[problemRows])
-    print(frame)
-   assign("choice", choice, envir = .GlobalEnv)
-   assign("frame", frame , envir = .GlobalEnv)
-
+   return(frame)
   } else {
     print("Try again with a valid selection")
   }

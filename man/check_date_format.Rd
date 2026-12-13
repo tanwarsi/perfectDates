@@ -4,7 +4,7 @@
 \alias{check_date_format}
 \title{Date Checking Function}
 \usage{
-check_date_format(X, Y)
+check_date_format(X, Y, choice = NULL)
 }
 \arguments{
 \item{X}{A data frame.}
