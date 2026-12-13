@@ -5,7 +5,7 @@ test_that("check_date_format works", {
     nrow(check_date_format(hospitalizations, "date_recruitment", choice = 1)),
     12
   )
-
+3
   # Test MM-DD-YYYY (choice 2)
   expect_equal(
     nrow(check_date_format(hospitalizations, "date_recruitment", choice = 2)),

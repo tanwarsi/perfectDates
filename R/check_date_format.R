@@ -1,6 +1,6 @@
 #' @title Date Checking Function
 #' @description Checks a date column against a selected date format and reports
-#'   missing or invalid values. Non-interactive calls default to YYYY-MM-DD.
+#'   missing or invalid values. 
 #' @param X A data frame.
 #' @param Y The name of the date column in `X`, supplied as a string.
 #' @return A data frame containing rows with missing or invalid dates. The

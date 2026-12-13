@@ -18,7 +18,7 @@ original row number and date are included, along with an \code{Invalid} or
 }
 \description{
 Checks a date column against a selected date format and reports
-missing or invalid values. Non-interactive calls default to YYYY-MM-DD.
+missing or invalid values.
 }
 \examples{
 check_date_format(hospitalizations, "date_recruitment")
