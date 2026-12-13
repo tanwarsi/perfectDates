@@ -8,12 +8,21 @@
 #' fix_dates(hospitalizations, "date_recruitment")
 #' @export
 
-fix_dates <- function(X, Y) {
+fix_dates <- function(X, Y, choice = NULL) {
   #menu
-  choice <- utils::menu(
-    c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
-      title = "Choose the final date format you want"
-  )
+  if (is.null(choice)) {
+      choice <- if (interactive()) {
+        utils::menu(
+          c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
+          title = paste(
+            "Identify the current date format",
+            "(date delimiters may be -, ., , or /)"
+          )
+        )
+      } else {
+        1L
+      }
+    }
   
   #Store original DF  
   X2<-X
@@ -51,7 +60,6 @@ fix_dates <- function(X, Y) {
     X3$corrected[ambiguous] <- "ambiguous"
   
     #output
-    assign("choice2", choice, envir = .GlobalEnv)  
     return(X3)   
   } 
 #Code for M-Y-D preffered date
@@ -70,7 +78,6 @@ else if (choice == 2) {
 
   X3$corrected[ambiguous] <- "ambiguous"
   #Output
-  assign("choice2", choice, envir = .GlobalEnv)
   return(X3)
   
 } else if (choice == 3) {
@@ -88,7 +95,6 @@ else if (choice == 2) {
   X3$corrected[ambiguous] <- "ambiguous"
   
   #output
-  assign("choice2", choice, envir = .GlobalEnv)
   return(X3)
 } else {
     print("Try again with a valid selection")

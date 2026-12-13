@@ -4,7 +4,7 @@
 \alias{fix_dates}
 \title{Date Fixing Function}
 \usage{
-fix_dates(X, Y)
+fix_dates(X, Y, choice = NULL)
 }
 \arguments{
 \item{X}{A data frame}
