@@ -1,12 +1,11 @@
 #' @title Date Fixing Function
-#' @description A function that accepts a data frame with a dates column and returns and the data frame with dates corrected to a pre-specified date format. When run non-interactively,
+#' @description A function that accepts a data frame with a dates column and returns the data frame with a new column with dates corrected to a pre-specified date format. When run non-interactively,
 #'   the default format is YYYY-MM-DD (year-month-day). Ambiguous dates are identified as such.
 #' @param X A data frame 
 #' @param Y The name of the dates column in 'X' in the data frame provided as a string comment
 #' @param choice Optional format selection: 1 for YYYY-MM-DD, 2 for MM-DD-YYYY, or 3 for DD-MM-YYYY. If omitted, the function prompts in interactive use and defaults to 1 otherwise.
 #' @return Data frame entered amended with a new corrected column with dates formatted according to the user's choice.
-#'  The original date column is unchanged. Ambiguous dates are marked 'ambiguous' and dates that cannot be parsed 
-#' are marked missing. 
+#'  The original date column is unchanged. Ambiguous dates are marked 'ambiguous' and dates that cannot be parsed become NA. 
 #' @examples
 #' fix_dates(hospitalizations, "date_recruitment")
 #' @export

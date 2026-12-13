@@ -15,11 +15,10 @@ fix_dates(X, Y, choice = NULL)
 }
 \value{
 Data frame entered amended with a new corrected column with dates formatted according to the user's choice.
-The original date column is unchanged. Ambiguous dates are marked 'ambiguous' and dates that cannot be parsed
-are marked missing.
+The original date column is unchanged. Ambiguous dates are marked 'ambiguous' and dates that cannot be parsed become NA.
 }
 \description{
-A function that accepts a data frame with a dates column and returns and the data frame with dates corrected to a pre-specified date format. When run non-interactively,
+A function that accepts a data frame with a dates column and returns the data frame with a new column with dates corrected to a pre-specified date format. When run non-interactively,
 the default format is YYYY-MM-DD (year-month-day). Ambiguous dates are identified as such.
 }
 \examples{

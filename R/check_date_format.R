@@ -1,6 +1,6 @@
 #' @title Date Checking Function
 #' @description Checks a date column against a selected date format and reports
-#'   missing or invalid values. 
+#'   missing or invalid values. The function also prints counts of `VALID`, `INVALID`, and `MISSING` values.
 #' @param X A data frame.
 #' @param Y The name of the date column in `X`, supplied as a string. Only hyphenated dates are accepted.
 #' @param choice Optional format selection: 1 for YYYY-MM-DD, 2 for MM-DD-YYYY, or 3 for DD-MM-YYYY. If omitted, the function prompts in interactive use and defaults to 1 otherwise.

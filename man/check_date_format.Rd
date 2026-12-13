@@ -20,7 +20,7 @@ original row number and date are included, along with an \code{INVALID} or
 }
 \description{
 Checks a date column against a selected date format and reports
-missing or invalid values.
+missing or invalid values. The function also prints counts of \code{VALID}, \code{INVALID}, and \code{MISSING} values.
 }
 \examples{
 check_date_format(hospitalizations, "date_recruitment")
