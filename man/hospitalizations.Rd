@@ -15,6 +15,6 @@ A data frame with 12 rows and 2 variables:
 hospitalizations
 }
 \description{
-Data from ER hospitalizations.
+Recruitment info from a study of hospitalized patients
 }
 \keyword{datasets}

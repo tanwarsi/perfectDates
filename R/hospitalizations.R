@@ -1,7 +1,7 @@
 #' Example data
 #'
-#' Data from ER hospitalizations.
-#'
+#' Recruitment info from a study of hospitalized patients
+#' 
 #' @docType data
 #' @format A data frame with 12 rows and 2 variables:
 #' \describe{

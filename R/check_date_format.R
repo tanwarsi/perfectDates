@@ -2,10 +2,11 @@
 #' @description Checks a date column against a selected date format and reports
 #'   missing or invalid values. 
 #' @param X A data frame.
-#' @param Y The name of the date column in `X`, supplied as a string.
+#' @param Y The name of the date column in `X`, supplied as a string. Only hyphenated dates are accepted.
+#' @param choice Optional format selection: 1 for YYYY-MM-DD, 2 for MM-DD-YYYY, or 3 for DD-MM-YYYY. If omitted, the function prompts in interactive use and defaults to 1 otherwise.
 #' @return A data frame containing rows with missing or invalid dates. The
-#'   original row number and date are included, along with an `Invalid` or
-#'   `Missing` status.
+#'   original row number and date are included, along with an `INVALID` or
+#'   `MISSING` status.
 #' @examples
 #' check_date_format(hospitalizations, "date_recruitment")
 #' @export
@@ -16,8 +17,7 @@ check_date_format <- function(X, Y, choice = NULL) {
         utils::menu(
           c("YYYY-MM-DD", "MM-DD-YYYY", "DD-MM-YYYY"),
           title = paste(
-            "Identify the current date format",
-            "(date delimiters may be -, ., , or /)"
+            "Identify the current date format"
           )
         )
       } else {

@@ -9,12 +9,14 @@ check_date_format(X, Y, choice = NULL)
 \arguments{
 \item{X}{A data frame.}
 
-\item{Y}{The name of the date column in \code{X}, supplied as a string.}
+\item{Y}{The name of the date column in \code{X}, supplied as a string. Only hyphenated dates are accepted.}
+
+\item{choice}{Optional format selection: 1 for YYYY-MM-DD, 2 for MM-DD-YYYY, or 3 for DD-MM-YYYY. If omitted, the function prompts in interactive use and defaults to 1 otherwise.}
 }
 \value{
 A data frame containing rows with missing or invalid dates. The
-original row number and date are included, along with an \code{Invalid} or
-\code{Missing} status.
+original row number and date are included, along with an \code{INVALID} or
+\code{MISSING} status.
 }
 \description{
 Checks a date column against a selected date format and reports

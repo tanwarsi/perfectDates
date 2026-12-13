@@ -3,7 +3,10 @@
 #'   the default format is YYYY-MM-DD (year-month-day). Ambiguous dates are identified as such.
 #' @param X A data frame 
 #' @param Y The name of the dates column in 'X' in the data frame provided as a string comment
-#' @return Data frame entered amended with a new column with dates in the selected date format.
+#' @param choice Optional format selection: 1 for YYYY-MM-DD, 2 for MM-DD-YYYY, or 3 for DD-MM-YYYY. If omitted, the function prompts in interactive use and defaults to 1 otherwise.
+#' @return Data frame entered amended with a new corrected column with dates formatted according to the user's choice.
+#'  The original date column is unchanged. Ambiguous dates are marked 'ambiguous' and dates that cannot be parsed 
+#' are marked missing. 
 #' @examples
 #' fix_dates(hospitalizations, "date_recruitment")
 #' @export
